@@ -45,9 +45,13 @@ Training data includes [Motion Data by Bones Studio](https://bones.studio/). Use
 
 ## 快速开始
 
-### 安装
+### 摩尔线程 MTT S4000 安装与训练
 
-训练需要 Linux 和 NVIDIA 显卡（驱动 ≥ 580）；真机那一侧只要 numpy、onnxruntime 和 Unitree SDK。依赖用 [uv](https://docs.astral.sh/uv/) 管理。
+S4000 使用 Linux、摩尔线程驱动和 PyTorch MUSA。实测驱动为 `5.2.0-server`。在同一卡上运行并行物理仿真时使用 Warp-MUSA。安装、环境验证和 e24 训练命令见 [S4000 快速开始](docs/MUSA.md)。
+
+### 上游 NVIDIA CUDA 环境
+
+本节以下的 `uv` 命令适用于 NJU 上游的 CUDA 训练环境，其要求为 Linux、NVIDIA 显卡及 580 或更高版本的 NVIDIA 驱动。G1 真机部署端使用 NumPy、ONNX Runtime 和 Unitree SDK。
 
 ```bash
 git clone https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real.git && cd SuperMimic-Repro-Sim2Real

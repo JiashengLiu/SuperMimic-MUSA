@@ -45,9 +45,13 @@ A score of 1.0 means the robot follows the reference motion perfectly. Higher is
 
 ## Quick start
 
-### Install
+### Install and train on Moore Threads MTT S4000
 
-Training needs Linux and an NVIDIA GPU (driver ≥ 580); the robot side only needs numpy, onnxruntime and the Unitree SDK. Dependencies are managed with [uv](https://docs.astral.sh/uv/).
+The S4000 uses Linux, the Moore Threads driver and PyTorch MUSA. We tested driver `5.2.0-server` and used Warp-MUSA for parallel physics on the same card. Follow the [S4000 guide](docs/MUSA.md) for installation, device checks and e24 training.
+
+### Upstream NVIDIA CUDA environment
+
+The `uv` commands below target the upstream NJU CUDA training environment, which requires Linux, an NVIDIA GPU and NVIDIA driver 580 or later. The G1 deployment runtime uses NumPy, ONNX Runtime and the Unitree SDK.
 
 ```bash
 git clone https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real.git && cd SuperMimic-Repro-Sim2Real
