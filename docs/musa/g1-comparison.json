@@ -1,0 +1,100 @@
+{
+  "task": "SuperMimic-GenCoord-G1",
+  "clip": "shanshen_duosuomao_lean35kfs_pad2",
+  "simulator": "HybridRobotics mjlab_research CPU Warp",
+  "steps_per_full_motion": 1096,
+  "control_hz": 50.0,
+  "physics_hz": 200.0,
+  "actuators": {
+    "kp_max_abs_diff": 0.0,
+    "kd_max_abs_diff": 0.0,
+    "effort_max_abs_diff": 0.0,
+    "scale_max_abs_diff": 1.6667711988382905e-08,
+    "offset_max_abs_diff": 2.95639037695139e-08
+  },
+  "max_step_reward": 0.1,
+  "reward_weights": {
+    "motion_global_root_pos": 0.5,
+    "motion_global_root_ori": 0.5,
+    "motion_body_pos": 1.0,
+    "motion_body_ori": 1.0,
+    "motion_body_lin_vel": 1.0,
+    "motion_body_ang_vel": 1.0,
+    "action_rate_l2": -0.1,
+    "joint_limit": -2.0
+  },
+  "cases": {
+    "e24": {
+      "steps": 1096,
+      "planned_steps": 1096,
+      "initial_pelvis_xyz": [
+        0.0007018846808932722,
+        0.02202508971095085,
+        0.7863724231719971
+      ],
+      "success": true,
+      "terminated": false,
+      "timed_out": true,
+      "termination_reasons": [
+        "motion_end"
+      ],
+      "sum_reward": 82.87581178778782,
+      "normalized_return": 0.7561661659469692,
+      "normalized_return_per_executed_step": 0.7561661659469692,
+      "terminal_pelvis_z": {
+        "reference_m": 0.7863724231719971,
+        "actual_m": 0.7837995290756226,
+        "abs_error_m": 0.0025728940963745117
+      },
+      "final_target_frame": 1096
+    },
+    "trained96": {
+      "steps": 724,
+      "planned_steps": 1096,
+      "initial_pelvis_xyz": [
+        0.0007018846808932722,
+        0.02202508971095085,
+        0.7863724231719971
+      ],
+      "success": false,
+      "terminated": true,
+      "timed_out": false,
+      "termination_reasons": [
+        "anchor_pos"
+      ],
+      "sum_reward": 33.579706989519764,
+      "normalized_return": 0.30638418786058175,
+      "normalized_return_per_executed_step": 0.4638081075900519,
+      "terminal_pelvis_z": {
+        "reference_m": 0.9397100210189819,
+        "actual_m": 0.6878399848937988,
+        "abs_error_m": 0.2518700361251831
+      },
+      "final_target_frame": 724
+    },
+    "matched96": {
+      "steps": 1096,
+      "planned_steps": 1096,
+      "initial_pelvis_xyz": [
+        0.0007018846808932722,
+        0.02202508971095085,
+        0.7863724231719971
+      ],
+      "success": true,
+      "terminated": false,
+      "timed_out": true,
+      "termination_reasons": [
+        "motion_end"
+      ],
+      "sum_reward": 82.46199481980875,
+      "normalized_return": 0.7523904636843863,
+      "normalized_return_per_executed_step": 0.7523904636843863,
+      "terminal_pelvis_z": {
+        "reference_m": 0.7863724231719971,
+        "actual_m": 0.7813258171081543,
+        "abs_error_m": 0.0050466060638427734
+      },
+      "final_target_frame": 1096
+    }
+  }
+}

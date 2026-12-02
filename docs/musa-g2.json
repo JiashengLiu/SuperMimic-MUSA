@@ -1,0 +1,50 @@
+{
+  "source": "SuperMimic-Repro-Sim2Real v1.1 (f8f60d7bbdba68468c050ef100af02d752ca238e)",
+  "unitree_mujoco": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+  "hardware": "MTT S4000, 48 GiB",
+  "driver": "5.2.0-server",
+  "torch": "2.11.0.post1",
+  "torch_musa": "2.11.0.post1",
+  "mujoco": "3.17.0",
+  "onnxruntime": "1.23.2",
+  "g2_ground": [
+    {
+      "ckpt": "e24_0355000",
+      "clip": "shanshen_duosuomao_lean35kfs_pad2",
+      "steps": 1096,
+      "frames": 1097,
+      "completed": true,
+      "fall": false,
+      "n_abort_steps": 0,
+      "track_rmse": 0.24337366947027717,
+      "max_tilt_err_deg": 7.878899652759912,
+      "checkpoint": "e24_0355000.pt",
+      "device": "musa:0",
+      "profile": "ground",
+      "latency_ms": 0,
+      "friction": 1.0,
+      "kp_scale": 1.0,
+      "extra_mass_kg": 0.0,
+      "onnx_max_abs_action_error": 7.62939453125e-06
+    },
+    {
+      "ckpt": "e24_0355000",
+      "clip": "shanshen_duosuomao_lean35kfs_pad2",
+      "steps": 1096,
+      "frames": 1097,
+      "completed": true,
+      "fall": false,
+      "n_abort_steps": 0,
+      "track_rmse": 0.24337322462716998,
+      "max_tilt_err_deg": 7.878868028190748,
+      "checkpoint": "e24_0355000.pt",
+      "device": "cpu",
+      "profile": "ground",
+      "latency_ms": 0,
+      "friction": 1.0,
+      "kp_scale": 1.0,
+      "extra_mass_kg": 0.0,
+      "onnx_max_abs_action_error": 1.1444091796875e-05
+    }
+  ]
+}
