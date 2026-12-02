@@ -49,6 +49,8 @@ A score of 1.0 means the robot follows the reference motion perfectly. Higher is
 
 The S4000 uses Linux, the Moore Threads driver and PyTorch MUSA. We tested driver `5.2.0-server` and used Warp-MUSA for parallel physics on the same card. Follow the [S4000 guide](docs/MUSA.md) for installation, device checks and e24 training.
 
+On one S4000 with 4,096 parallel G1 environments, steady-state e24 training processed **1,077 environment transitions/s**, including collection and learning. Collection within the same windows processed **5,349 transitions/s**. Single-sample policy inference took **0.574 ms**. [Protocol, raw measurements and reproduction commands](docs/MUSA_PERFORMANCE.md)
+
 ### Upstream NVIDIA CUDA environment
 
 The `uv` commands below target the upstream NJU CUDA training environment, which requires Linux, an NVIDIA GPU and NVIDIA driver 580 or later. The G1 deployment runtime uses NumPy, ONNX Runtime and the Unitree SDK.
