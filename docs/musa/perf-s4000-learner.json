@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-02T03:02:11.892963+00:00",
+  "device": "musa:0",
+  "gpu": "MTT S4000",
+  "num_envs": 8,
+  "torch": "2.11.0.post1",
+  "runtime": "2.11.0.post1+b431668",
+  "mujoco": "3.5.0",
+  "checkpoint_sha256": "657222939a463a0e7889ee9130cc17a4962640f038a13724fbe6322fced4824d",
+  "script_sha256": "cf32118435bccf05b338884923dc83c893dc7985312b47092c55993c29de8034",
+  "torch_float32_precision": "highest",
+  "matmul_tf32": false,
+  "peak_memory_bytes": 14870477824,
+  "args": [
+    "--device",
+    "musa:0",
+    "--physics",
+    "cpu",
+    "--num-envs",
+    "8",
+    "--checkpoint-training",
+    "--iterations",
+    "52",
+    "--output",
+    "logs/benchmark-e24-learner-s4000",
+    "--init-from",
+    "deploy_artifacts/ckpts/e24_0355000.pt",
+    "--xml",
+    "data/mjlab/g1.xml",
+    "--deploy-config",
+    "deploy_artifacts/e24_0355000/deploy_config.json",
+    "--motion",
+    "data/npz/lean35kfs_only/shanshen_duosuomao_lean35kfs_pad2.npz",
+    "--real-reset-file",
+    "data/real_reset/lean35kfs_landing_real_e22e23.npz",
+    "--fail-reset-list",
+    "motions/shanshen_duosuomao/reset_points_lean35kfs.csv"
+  ],
+  "update_iterations": [
+    42,
+    44,
+    47,
+    49,
+    52
+  ],
+  "seconds": {
+    "world_model": [
+      9.089018918108195,
+      1.7500081420876086,
+      1.761681362055242,
+      1.7453096848912537,
+      1.7479667449370027
+    ],
+    "actor_critic": [
+      7.3516891887411475,
+      5.464191801380366,
+      5.558297667186707,
+      5.433470441028476,
+      5.494373974855989
+    ]
+  },
+  "timed_learners_combined_seconds": [
+    7.214199943467975,
+    7.319979029241949,
+    7.1787801259197295,
+    7.242340719792992
+  ],
+  "median_seconds_per_update": 7.228270331630483,
+  "timing": "single-device eager learner updates only; first update discarded; 8 CPU MuJoCo environments supply replay"
+}

@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-02T03:08:35.508312+00:00",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "num_envs": 8,
+  "torch": "2.7.1+cu118",
+  "runtime": "11.8",
+  "mujoco": "3.5.0",
+  "checkpoint_sha256": "657222939a463a0e7889ee9130cc17a4962640f038a13724fbe6322fced4824d",
+  "script_sha256": "cf32118435bccf05b338884923dc83c893dc7985312b47092c55993c29de8034",
+  "torch_float32_precision": "highest",
+  "matmul_tf32": false,
+  "peak_memory_bytes": 14889614336,
+  "args": [
+    "--device",
+    "cuda:0",
+    "--physics",
+    "cpu",
+    "--num-envs",
+    "8",
+    "--checkpoint-training",
+    "--iterations",
+    "52",
+    "--output",
+    "logs/benchmark-e24-learner-rtx4090d",
+    "--init-from",
+    "deploy_artifacts/ckpts/e24_0355000.pt",
+    "--xml",
+    "data/mjlab/g1.xml",
+    "--deploy-config",
+    "deploy_artifacts/e24_0355000/deploy_config.json",
+    "--motion",
+    "data/npz/lean35kfs_only/shanshen_duosuomao_lean35kfs_pad2.npz",
+    "--real-reset-file",
+    "data/real_reset/lean35kfs_landing_real_e22e23.npz",
+    "--fail-reset-list",
+    "motions/shanshen_duosuomao/reset_points_lean35kfs.csv"
+  ],
+  "update_iterations": [
+    42,
+    44,
+    47,
+    49,
+    52
+  ],
+  "seconds": {
+    "world_model": [
+      0.6046505961567163,
+      0.5445327791385353,
+      0.54585150629282,
+      0.5445726723410189,
+      0.5469184373505414
+    ],
+    "actor_critic": [
+      1.7716085342690349,
+      1.6839125221595168,
+      1.6275484100915492,
+      1.614669029135257,
+      1.6194048011675477
+    ]
+  },
+  "timed_learners_combined_seconds": [
+    2.228445301298052,
+    2.173399916384369,
+    2.159241701476276,
+    2.166323238518089
+  ],
+  "median_seconds_per_update": 2.169861577451229,
+  "timing": "single-device eager learner updates only; first update discarded; 8 CPU MuJoCo environments supply replay"
+}

@@ -1,0 +1,110 @@
+{
+  "utc": "2026-12-02T03:04:36.230933+00:00",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.7.1+cu118",
+  "runtime": "11.8",
+  "numpy": "2.1.3",
+  "python": "3.13.5",
+  "checkpoint_sha256": "657222939a463a0e7889ee9130cc17a4962640f038a13724fbe6322fced4824d",
+  "script_sha256": "c42dbf55b21f939e37ef2ddbaa82e1d0c0d34d00096ea984619cf5a7a27a290b",
+  "dtype": "float32",
+  "matmul_tf32": false,
+  "seed": 42,
+  "warmup": 10,
+  "steps": 30,
+  "repeats": 5,
+  "timing": "wall time with device synchronization after every forward; inputs resident on GPU",
+  "results": [
+    {
+      "workload": "actor",
+      "batch": 1,
+      "input_sha256": "a946159ab4a27585c21209f6e771b31b7e14dac30730c4f9d4d14de5a3b22f83",
+      "max_abs_error_vs_cpu": 1.9073486328125e-06,
+      "seconds": [
+        0.006071442272514105,
+        0.0060258898884058,
+        0.005995640996843576,
+        0.005998350214213133,
+        0.005997566040605307
+      ],
+      "median_ms_per_call": 0.19994500714043775,
+      "median_samples_per_second": 5001.375199619853
+    },
+    {
+      "workload": "actor",
+      "batch": 256,
+      "input_sha256": "638dec38a1280ddb52eb9054b00f75defd06e8c3d2b1ad157daa48a76423c2c3",
+      "max_abs_error_vs_cpu": 4.76837158203125e-06,
+      "seconds": [
+        0.009347707033157349,
+        0.009376185946166515,
+        0.009372822940349579,
+        0.009394721128046513,
+        0.009403096977621317
+      ],
+      "median_ms_per_call": 0.31253953153888386,
+      "median_samples_per_second": 819096.383550285
+    },
+    {
+      "workload": "actor",
+      "batch": 4096,
+      "input_sha256": "a2a595c60b6f010cfaf63c00700ef9f0587597b44a93d1d7dced886ebad13a4d",
+      "max_abs_error_vs_cpu": 5.4836273193359375e-06,
+      "seconds": [
+        0.06946963118389249,
+        0.06923709809780121,
+        0.06945529207587242,
+        0.06932309502735734,
+        0.06938691530376673
+      ],
+      "median_ms_per_call": 2.3128971767922244,
+      "median_samples_per_second": 1770939.0806904677
+    },
+    {
+      "workload": "dynamics_mlp",
+      "batch": 1,
+      "input_sha256": "7b52c7ad853596dfbd7a871321093c3541017547f3e358500a7fcfecfad11e02",
+      "max_abs_error_vs_cpu": 1.1444091796875e-05,
+      "seconds": [
+        0.0027024350129067898,
+        0.002688988111913204,
+        0.002680654637515545,
+        0.002682702150195837,
+        0.0026893061585724354
+      ],
+      "median_ms_per_call": 0.08963293706377347,
+      "median_samples_per_second": 11156.613101816623
+    },
+    {
+      "workload": "dynamics_mlp",
+      "batch": 256,
+      "input_sha256": "3ffce620be4f553ef42f5a3992791a4bf4b138f7eacb4aab394a80706523207a",
+      "max_abs_error_vs_cpu": 5.817413330078125e-05,
+      "seconds": [
+        0.006151725072413683,
+        0.006168538238853216,
+        0.006236270070075989,
+        0.006213725078850985,
+        0.005865367129445076
+      ],
+      "median_ms_per_call": 0.20561794129510721,
+      "median_samples_per_second": 1245027.541796965
+    },
+    {
+      "workload": "dynamics_mlp",
+      "batch": 4096,
+      "input_sha256": "f247a882e1a8796d3ce9c8a1c67027d1fcc8222c1e87e7ebff51402ce4cd106a",
+      "max_abs_error_vs_cpu": 8.678436279296875e-05,
+      "seconds": [
+        0.058673403691500425,
+        0.06004592776298523,
+        0.05987066403031349,
+        0.058801465667784214,
+        0.05879611009731889
+      ],
+      "median_ms_per_call": 1.960048855592807,
+      "median_samples_per_second": 2089743.8287379756
+    }
+  ]
+}

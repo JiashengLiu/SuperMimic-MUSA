@@ -49,7 +49,7 @@ A score of 1.0 means the robot follows the reference motion perfectly. Higher is
 
 The S4000 uses Linux, the Moore Threads driver and PyTorch MUSA. We tested driver `5.2.0-server` and used Warp-MUSA for parallel physics on the same card. Follow the [S4000 guide](docs/MUSA.md) for installation, device checks and e24 training.
 
-On one S4000 with 4,096 parallel G1 environments, steady-state e24 training processed **1,077 environment transitions/s**, including collection and learning. Collection within the same windows processed **5,349 transitions/s**. Single-sample policy inference took **0.574 ms**. [Protocol, raw measurements and reproduction commands](docs/MUSA_PERFORMANCE.md)
+On one S4000 with 4,096 parallel G1 environments, steady-state e24 training processed **1,077 environment transitions/s**, including collection and learning. Collection within the same windows processed **5,349 transitions/s**. Single-sample policy inference took **0.574 ms**. With identical e24 weights and FP32 inputs at batch size 4,096, the RTX 4090 D and S4000 processed **1.771M** and **0.572M** policy samples/s (3.10×). One world-model, actor and critic update took **2.170 s** and **7.228 s** (3.33×), excluding data collection. [Protocol, raw measurements and reproduction commands](docs/MUSA_PERFORMANCE.md)
 
 ### Upstream NVIDIA CUDA environment
 
