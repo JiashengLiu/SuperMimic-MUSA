@@ -60,6 +60,8 @@ The S4000 uses Linux, the Moore Threads driver and PyTorch MUSA. We tested drive
 
 Training uses the median of three consecutive windows after warm-up. Each GPU runs both physics and learning. [Protocol, raw measurements and reproduction commands](docs/MUSA_PERFORMANCE.md)
 
+The original NJU v1.1 CUDA stack also reached **11,945 transitions/s** on the same RTX 4090 D with `torch.compile` and TF32 enabled.
+
 ### Upstream NVIDIA CUDA environment
 
 The `uv` commands below target the upstream NJU CUDA training environment, which requires Linux, an NVIDIA GPU and NVIDIA driver 580 or later. The G1 deployment runtime uses NumPy, ONNX Runtime and the Unitree SDK.

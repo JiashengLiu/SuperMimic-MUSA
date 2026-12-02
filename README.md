@@ -60,6 +60,8 @@ S4000 使用 Linux、摩尔线程驱动和 PyTorch MUSA。实测驱动为 `5.2.0
 
 完整训练取预热后三个连续窗口的中位数。两端物理与学习分别运行在各自的 GPU 上。[测量条件、原始数据和复测命令](docs/MUSA_PERFORMANCE.md)
 
+RTX 4090 D 在 NJU v1.1 原生 CUDA 栈下另测得 **11,945 个环境转移/秒**，启用了 `torch.compile` 和 TF32。
+
 ### 上游 NVIDIA CUDA 环境
 
 本节以下的 `uv` 命令适用于 NJU 上游的 CUDA 训练环境，其要求为 Linux、NVIDIA 显卡及 580 或更高版本的 NVIDIA 驱动。G1 真机部署端使用 NumPy、ONNX Runtime 和 Unitree SDK。

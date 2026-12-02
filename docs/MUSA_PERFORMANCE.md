@@ -113,6 +113,25 @@ python scripts/musa/benchmark_e24_learner.py \
     --output logs/benchmark-e24-learner-rtx4090d
 ```
 
+## RTX 4090 D 运行 NJU 原生 CUDA 训练
+
+在同一张 RTX 4090 D 上用 NJU v1.1 固定提交的原生训练代码复测。输入仍是同一份 e24 权重和闪身步，使用 4096 个环境、相同批量和更新次数。三个窗口各含 20,480 个环境转移和两次学习更新。原生训练开启 `torch.compile` 和 TF32，使用 mjlab 与 MuJoCo Warp 3.16。这组结果反映原生 CUDA 软件栈在该机器上的完整训练表现。[NJU 原训练配方](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/blob/f8f60d7bbdba68468c050ef100af02d752ca238e/scripts/train/train_lean35kfs_e24.sh)
+
+| 窗口 | 总耗时（秒） | 环境转移/秒 |
+|---|---:|---:|
+| 第 42 步后至第 47 步后 | 2.099 | 9,758 |
+| 第 47 步后至第 52 步后 | 1.714 | 11,945 |
+| 第 52 步后至第 57 步后 | 1.640 | 12,491 |
+
+中位数为 **11,945 个环境转移/秒**，即 **0.857 秒/次更新**（含采样）。同一张 RTX 4090 D 使用适配版循环时为 **4,134 个环境转移/秒**，S4000 使用适配版循环时为 **1,077 个环境转移/秒**。原生栈相对同卡适配版为 **2.89 倍**，相对 S4000 适配版为 **11.10 倍**。两卡使用相同适配版循环的结果是上文的 **3.84 倍**。原生第 50 步的在线世界模型误差诊断计入第二段。首次学习更新、之前的编译与预热，以及末次权重落盘均在计时窗口之外。每 500 ms 采样得到的单进程显存峰值为 **19,700 MiB**。[原生 CUDA 计时与配置](musa/perf-rtx4090d-native-training.json)
+
+这次原生测量用 Python 3.12.16、PyTorch 2.14.1+cu126、NVIDIA Warp 1.18.0+cu12、MuJoCo 3.16.0、MuJoCo Warp 3.16.0 与 NJU 锁定的 mjlab 提交。4090 D 当时的驱动为 570.211.01，PyTorch 与 Warp 使用与该驱动兼容的 CUDA 12 构建。在原生 NJU v1.1 副本按其发布说明准备模型、打包动作库和重置文件。激活 CUDA Python 环境后，在适配版仓库根目录执行以下命令，输出目录用新名称。[NJU v1.1 模型与数据](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/releases/tag/v1.1) · [计时脚本](../scripts/musa/benchmark_cuda_e24_training.py)
+
+```bash
+OMP_NUM_THREADS=1 python scripts/musa/benchmark_cuda_e24_training.py \
+    --repo /path/to/nju-v1.1 --output logs/benchmark-e24-native
+```
+
 ## 已有的 NVIDIA 参考结果
 
 NJU v1.1 报告，单张 RTX 5090 在 4096 个环境下的仿真吞吐约为 **20 万个环境步/秒**。其仿真基准使用随机动作推进环境。本页 S4000 的 5,349 个转移/秒还计入策略前向和写回放，1,077 个转移/秒还计入学习更新。这三项的计时范围不同。上文的跨卡倍率来自同一项实测基准。[NJU 吞吐结果](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/blob/v1.1/docs/METHOD.md#results) · [NJU 仿真计时脚本](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/blob/v1.1/scripts/bench_sim_speed.py)
