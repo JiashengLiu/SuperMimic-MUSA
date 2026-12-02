@@ -1,0 +1,73 @@
+{
+  "utc": "2026-12-02T03:13:33.063776+00:00",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.7.1+cu118",
+  "cuda": "11.8",
+  "warp": "1.12.0",
+  "mujoco_warp": "3.6.0",
+  "num_envs": 4096,
+  "args": [
+    "--device",
+    "cuda:0",
+    "--physics",
+    "warp-cuda",
+    "--checkpoint-training",
+    "--init-from",
+    "deploy_artifacts/ckpts/e24_0355000.pt",
+    "--iterations",
+    "57",
+    "--output",
+    "logs/new-rtx4090d-adapter57",
+    "--xml",
+    "data/mjlab/g1.xml",
+    "--deploy-config",
+    "deploy_artifacts/e24_0355000/deploy_config.json",
+    "--motion",
+    "data/npz/lean35kfs_only/shanshen_duosuomao_lean35kfs_pad2.npz"
+  ],
+  "checkpoint_sha256": "657222939a463a0e7889ee9130cc17a4962640f038a13724fbe6322fced4824d",
+  "script_sha256": "e24939f26d342d7d3ba198fd6cc6f2141c8adac9af292bd271644d311c2a720b",
+  "windows": [
+    {
+      "start_after_iter": 42,
+      "end_after_iter": 47,
+      "updates": 2,
+      "transitions": 20480,
+      "wall_seconds": 4.824369427282363,
+      "learner_seconds": 4.376116692088544,
+      "sampling_and_bookkeeping_seconds": 0.4482527351938188,
+      "training_transitions_per_second": 4245.114373742452,
+      "sampling_transitions_per_second": 45688.510949397125,
+      "updates_per_second": 0.4145619505607863
+    },
+    {
+      "start_after_iter": 47,
+      "end_after_iter": 52,
+      "updates": 2,
+      "transitions": 20480,
+      "wall_seconds": 4.9535760739818215,
+      "learner_seconds": 4.506239177659154,
+      "sampling_and_bookkeeping_seconds": 0.4473368963226676,
+      "training_transitions_per_second": 4134.386894261948,
+      "sampling_transitions_per_second": 45782.04965509399,
+      "updates_per_second": 0.4037487201427684
+    },
+    {
+      "start_after_iter": 52,
+      "end_after_iter": 57,
+      "updates": 2,
+      "transitions": 20480,
+      "wall_seconds": 5.1262131137773395,
+      "learner_seconds": 4.731094780378044,
+      "sampling_and_bookkeeping_seconds": 0.3951183333992958,
+      "training_transitions_per_second": 3995.1518880394256,
+      "sampling_transitions_per_second": 51832.57335544456,
+      "updates_per_second": 0.3901515515663501
+    }
+  ],
+  "medians": {
+    "training_transitions_per_second": 4134.386894261948,
+    "sampling_transitions_per_second": 45782.04965509399,
+    "updates_per_second": 0.4037487201427684
+  }
+}

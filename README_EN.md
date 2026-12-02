@@ -49,7 +49,16 @@ A score of 1.0 means the robot follows the reference motion perfectly. Higher is
 
 The S4000 uses Linux, the Moore Threads driver and PyTorch MUSA. We tested driver `5.2.0-server` and used Warp-MUSA for parallel physics on the same card. Follow the [S4000 guide](docs/MUSA.md) for installation, device checks and e24 training.
 
-On one S4000 with 4,096 parallel G1 environments, steady-state e24 training processed **1,077 environment transitions/s**, including collection and learning. Collection within the same windows processed **5,349 transitions/s**. Single-sample policy inference took **0.574 ms**. With identical e24 weights and FP32 inputs at batch size 4,096, the RTX 4090 D and S4000 processed **1.771M** and **0.572M** policy samples/s (3.10×). One world-model, actor and critic update took **2.170 s** and **7.228 s** (3.33×), excluding data collection. [Protocol, raw measurements and reproduction commands](docs/MUSA_PERFORMANCE.md)
+**Single-GPU e24 throughput.** Both GPUs ran the same ported training loop with the same released checkpoint and 4,096 G1 environments. Each environment transition advances the controller by 20 ms. Ratios are RTX 4090 D throughput divided by S4000 throughput.
+
+| Measurement | MTT S4000 | RTX 4090 D | Throughput ratio |
+|---|---:|---:|---:|
+| Training, including simulation and learning | 1,077 transitions/s | 4,134 transitions/s | 3.84× |
+| Collection, including inference, physics, resets and replay writes | 5,349 transitions/s | 45,782 transitions/s | 8.56× |
+| Learner update, timed separately | 7.228 s | 2.170 s | 3.33× |
+| FP32 policy inference, batch 4,096 | 0.572M samples/s | 1.771M samples/s | 3.10× |
+
+Training uses the median of three consecutive windows after warm-up. Each GPU runs both physics and learning. [Protocol, raw measurements and reproduction commands](docs/MUSA_PERFORMANCE.md)
 
 ### Upstream NVIDIA CUDA environment
 

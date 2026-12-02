@@ -1,6 +1,6 @@
 # SuperMimic e24 在 MTT S4000 与 RTX 4090 D 上的单卡速度
 
-用 NJU v1.1 发布的闪身步策略 `e24_0355000.pt` 续训，单张 S4000 在 4096 个 G1 环境中达到 **1,077 个环境转移/秒**，折合每次策略更新 **9.51 秒**（含采样）。两端各用 8 个 CPU MuJoCo 环境提供回放时，单次学习更新在 S4000 上用 **7.228 秒**，在 RTX 4090 D 上用 **2.170 秒**，后者的更新吞吐为前者的 **3.33 倍**。同一策略在 4096 批量下，RTX 4090 D 的前向吞吐为 S4000 的 **3.10 倍**。单样本推理耗时分别为 **0.200 ms** 和 **0.574 ms**。两台设备均为单卡，测量日期为 2026-12-02。[S4000 训练](musa/perf-s4000-training.json) · [S4000 前向](musa/perf-s4000-inference.json) · [RTX 4090 D 前向](musa/perf-rtx4090d-inference.json)
+单张 MTT S4000 和 RTX 4090 D 在相同的 e24 适配版训练循环中，分别实测到 **1,077** 和 **4,134 个环境转移/秒**。RTX 4090 D 的端到端训练吞吐是 S4000 的 **3.84 倍**。测量日期为 2026-12-02。两边使用同一 NJU e24 权重、同一闪身步、相同环境数、网络批量与学习更新次数。各自的驱动、物理后端、PyTorch 构建及宿主机不同，数值代表这两套实测系统。[S4000 原始训练计时](musa/perf-s4000-training.json) · [4090 D 原始训练计时](musa/perf-rtx4090d-adapter-training.json)
 
 ## S4000 在 4096 个并行环境下的训练吞吐
 
@@ -21,6 +21,26 @@ export PYTHONPATH="$PWD/src" OMP_NUM_THREADS=1
 export PATH="/usr/local/musa/bin:$PATH"
 .venv-warp-musa/bin/python scripts/musa/benchmark_e24_training.py \
     --output logs/benchmark-e24-training
+```
+
+## 相同适配版训练循环的 RTX 4090 D 对照
+
+两边均推进 4096 个 G1，以相同 e24 配方从第 355000 步权重额外执行 57 个并行控制步，真实更新 7 次。窗口从首个更新结束时开始，按 42→47、47→52、52→57 三段对齐，每段各有 20,480 个转移和 2 次学习更新。每张卡分别取这三个窗口的中位数。下表的更新耗时包含采样。
+
+| 显卡 | 三段总耗时（秒） | 全流程转移/秒 | 采样阶段转移/秒 | 每次更新（秒） |
+|---|---|---:|---:|---:|
+| MTT S4000 | 18.767 / 19.022 / 19.153 | 1,077 | 5,349 | 9.511 |
+| RTX 4090 D | 4.824 / 4.954 / 5.126 | 4,134 | 45,782 | 2.477 |
+
+S4000 使用 PyTorch MUSA 2.11.0.post1、Warp-MUSA 1.12.0 和 MuJoCo Warp MUSA 3.6.0。RTX 4090 D 使用驱动 570.211.01、PyTorch 2.7.1+cu118、NVIDIA Warp 1.12.0 和 MuJoCo Warp 3.6.0。两边均使用 MuJoCo 3.5.0、PyTorch eager 训练和同一份适配版物理采样、奖励、重置及回放逻辑。测试补丁在独立副本中选择 CUDA 设备、Warp 执行流与 CUDA 同步计时。初始化、内核首次编译和写入末次检查点均在计时窗口之外。[用于 CUDA 测量的补丁](musa/e24-cuda-warp36.patch)
+
+用一个新的仓库副本复测这一行。先运行资产准备脚本，再在 CUDA Python 环境中安装上面对应版本的 MuJoCo、Warp、MuJoCo Warp、PyTorch 及 [训练其他依赖](MUSA.md)。在该副本根目录运行：
+
+```bash
+git apply docs/musa/e24-cuda-warp36.patch
+export PYTHONPATH="$PWD/src:$PWD/scripts/musa" OMP_NUM_THREADS=1
+python -c 'import runpy, sys, torch; from pathlib import PosixPath; torch.serialization.add_safe_globals([(PosixPath, "pathlib.PosixPath")]); runpy.run_path("scripts/musa/benchmark_e24_training.py", run_name="__main__")' \
+    --output logs/benchmark-e24-rtx4090d
 ```
 
 ## 策略和动力学网络的前向速度
