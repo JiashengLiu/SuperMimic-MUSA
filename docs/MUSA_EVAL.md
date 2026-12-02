@@ -45,6 +45,6 @@ env -u PYTHONPATH "$AUTHOR_PYTHON" "$PORT/scripts/musa/evaluate_hybridrobotics.p
 
 两次续训的策略更新次数相同。简化训练采样 16,384 条环境转移，继承配置采样 1,142,784 条，且恢复了原奖励、重置、域随机化、优化器状态与训练批量。这组比较支持按 e24 配置续训保留本动作的跟踪能力。单项设置的贡献和多动作泛化需要另外测量。[继承配置及训练命令](MUSA.md)
 
-[四栏同步仿真视频](musa/g1-comparison.mp4) · [作者环境原始分数](musa/g1-comparison.json)。仿真录像来自本次评测，控制频率 50 Hz，视频帧率 25 fps。
+[三栏对照视频](musa/g1-comparison.mp4) · [作者环境原始分数](musa/g1-comparison.json)。视频依次展示原始动作片段、NJU复现的 G1 重定向参考、S4000 对齐配置的闭环回放。原片来自 NJU 发布演示左栏，对齐偏移为 149 个控制帧（2.98 秒）。控制频率为 50 Hz，视频帧率为 25 fps。[视频来源](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/releases/tag/v1.1) · [参考轨迹的帧偏移](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/blob/v1.1/docs/REAL_ROBOT_LEAN35KFS.md#how-the-clip-was-made)
 
 Training data includes [Motion Data by Bones Studio](https://bones.studio/). Use of the underlying dataset is subject to the [BONES Motion Capture Dataset License Agreement](https://bones.studio/info/seed-license).

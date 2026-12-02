@@ -16,11 +16,11 @@
 
 完整训练使用相同的适配版训练循环、e24 配方和 4096 个 G1 环境，计入采样和学习。采样包括策略推理、物理、重置与回放写入。单独的学习和推理基准使用 eager FP32。倍率按对应操作的吞吐计算。[测试条件、原始计时和复测命令](docs/MUSA_PERFORMANCE.md)
 
-## 四栏视频对比
+## 三栏视频对比
 
-[![同一时间轴下的参考动作、e24 基线、S4000 简化配置和 S4000 对齐配置](docs/musa/g1-comparison-preview.gif)](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4)
+[![原始动作视频、NJU复现的 G1 重定向和 S4000 对齐配置闭环回放](docs/musa/g1-comparison-preview.gif)](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4)
 
-从左到右依次为参考动作、e24 基线、S4000 简化配置续训、S4000 对齐配置续训。动图截取完整仿真的 **11.52–17.02 秒**。简化配置在 **14.48 秒**因骨盆高度误差提前终止，对齐配置持续到动作结束。[下载完整 MP4（动作 21.92 秒）](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4)
+从左到右是 **原始动作视频、NJU复现的 G1 重定向参考、S4000 对齐配置的闭环回放**。原视频取自 NJU 发布演示左栏，从仿真 2.98 秒开始按原速对齐。G1 特有的起始和收尾过渡在左栏标注。[下载完整 MP4（动作 21.92 秒）](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4) · [原视频来源](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/releases/tag/v1.1)
 
 ## 闪身步验收
 

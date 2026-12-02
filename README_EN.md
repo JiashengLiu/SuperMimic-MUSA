@@ -16,11 +16,11 @@ Run parallel Unitree G1 simulation, policy training, and inference on a single M
 
 Both GPUs ran full training with the same ported loop, e24 recipe, and 4,096 G1 environments. Collection includes inference, physics, resets, and replay writes. The separate learner and inference benchmarks use eager FP32. Ratios compare throughput for each operation. [Protocol, raw timings, and reproduction commands](docs/MUSA_PERFORMANCE.md)
 
-## Four-way video comparison
+## Three-way video comparison
 
-[![Synchronized reference motion, e24 baseline, and two S4000 runs](docs/musa/g1-comparison-preview.gif)](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4)
+[![Original dance video, NJU-retargeted G1 reference, and S4000 closed-loop motion](docs/musa/g1-comparison-preview.gif)](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4)
 
-From left to right the panels show the reference motion, the e24 baseline, the S4000 run with the simplified recipe, and the S4000 run with the e24 recipe. The preview shows **11.52–17.02 s** of the simulation. The simplified run stops at **14.48 s** due to pelvis height error. The S4000 run with the e24 recipe completes the motion. [Download the full MP4 (21.92 s of motion)](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4)
+From left to right are the **original dance video, the NJU-retargeted G1 reference, and the S4000 policy in closed-loop simulation**. The original footage is taken from the left pane of the NJU demo and aligned at 2.98 s on the simulation clock without changing its speed. The left pane labels the G1-specific transitions at the beginning and end. [Download the full MP4 (21.92 s of motion)](https://raw.githubusercontent.com/JiashengLiu/SuperMimic-MUSA/main/docs/musa/g1-comparison.mp4) · [Source footage](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/releases/tag/v1.1)
 
 ## Flash-step tracking results
 
