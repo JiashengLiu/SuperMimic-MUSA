@@ -32,9 +32,25 @@
 
 对齐配置在独立 G2 测试中零跌倒、零速度中止，关节误差比 e24 基线高 **1.25%**，在预先设定的 **10%** 容差内。[原始闭环结果](docs/musa/g1-comparison.json) · [G2 判据与复现](docs/MUSA_EVAL.md)
 
-## 在 S4000 上复现
+## S4000 环境与安装
 
-实测使用 Linux、摩尔线程驱动 5.2.0-server、PyTorch MUSA 和 Warp-MUSA。安装环境后，运行 `python scripts/musa/prepare_assets.py` 下载并校验 e24 权重和动作，按指南中的 `--checkpoint-training` 命令续训。[S4000 安装、训练与回放](docs/MUSA.md) · [权重与动作来源](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/releases/tag/v1.1)
+完整训练和下列命令使用一张 MTT S4000（48 GiB）。实测镜像为 Ubuntu 22.04 x86_64、Python 3.10.12、摩尔线程驱动 `5.2.0-server`、MUSA Toolkit 5.2.0、PyTorch `2.11.0.post1` 和 `torch_musa` `2.11.0.post1+b431668`。在 AutoDL 上选择已含 MUSA 编译器和 PyTorch MUSA 的 S4000 开发镜像。自建机器先安装对应的驱动与开发工具。以下步骤使用 Bash、Git、curl、C/C++ 编译器和 Python 的 `virtualenv`。[厂商 SDK](https://developer.mthreads.com/resources/musa-sdk) · [PyTorch MUSA 安装说明](https://github.com/MooreThreads/torch_musa#installation)
+
+```bash
+git clone https://github.com/JiashengLiu/SuperMimic-MUSA.git
+cd SuperMimic-MUSA
+mthreads-gmi
+python -c 'import torch, torch_musa; print(torch.musa.get_device_name(0), torch.ones(3, device="musa:0").sum().item())'
+python -m virtualenv --system-site-packages .venv-warp-musa
+source .venv-warp-musa/bin/activate
+export PATH="/usr/local/musa/bin:$PATH" PYTHONPATH="$PWD/src" OMP_NUM_THREADS=1
+bash scripts/musa/install_warp.sh "$PWD/build/warp-s4000"
+python -m pip install pytest
+python scripts/musa/prepare_assets.py
+python -m pytest -q -rs tests/test_warp_musa_physics.py
+```
+
+设备检查应输出 S4000 和 `3.0`。安装脚本为 S4000 的 `mp_22` 架构构建 Warp-MUSA 1.12.0 和 MuJoCo Warp MUSA 3.6.0，配套 MuJoCo 3.5.0。物理测试显示 `1 passed` 即完成安装验证，随后可按指南中的 `--checkpoint-training` 命令复现 96 次更新。[训练、独立回放与完整安装指南](docs/MUSA.md)
 
 ## 来源与许可
 

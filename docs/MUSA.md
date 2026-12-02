@@ -4,7 +4,7 @@
 
 ## 1. 准备环境
 
-实测配置为 Ubuntu 22.04、Python 3.10.12、单张 MTT S4000（48 GiB）、驱动 `5.2.0-server`，镜像中 `torch` 与 `torch_musa` 均为 `2.11.0.post1`。先选择能在当前系统 Python 中导入这两个包的摩尔线程镜像，或按厂商说明配置匹配的驱动和 PyTorch。在本版源码根目录执行以下命令。[torch_musa 官方项目](https://github.com/MooreThreads/torch_musa)
+实测配置为 Ubuntu 22.04 x86_64、Python 3.10.12、单张 MTT S4000（48 GiB）、驱动 `5.2.0-server`、PyTorch `2.11.0.post1` 和 `torch_musa` `2.11.0.post1+b431668`。要复现首页的全 GPU 训练，只需按[首页快速安装](../README.md#s4000-环境与安装)创建 `.venv-warp-musa`。下面的 `.venv-musa` 用于 CPU 物理采样或独立 G2 回放。先选择能在当前系统 Python 中导入这两个包的摩尔线程镜像，或按厂商说明配置匹配的驱动和 PyTorch。在本版源码根目录执行以下命令。[torch_musa 官方项目](https://github.com/MooreThreads/torch_musa)
 
 ```bash
 mthreads-gmi

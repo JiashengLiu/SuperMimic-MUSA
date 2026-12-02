@@ -32,9 +32,25 @@ From left to right are the **original dance video, the NJU-retargeted G1 referen
 
 The S4000 run with the e24 recipe records zero falls and zero speed-limit triggers in the separate G2 test. Joint RMSE is **1.25%** above the e24 baseline, within the predefined **10%** tolerance. [Raw closed-loop results](docs/musa/g1-comparison.json) · [G2 criteria and evaluation](docs/MUSA_EVAL.md)
 
-## Reproduce on S4000
+## S4000 environment and installation
 
-The tested configuration uses Linux, Moore Threads driver 5.2.0-server, PyTorch MUSA, and Warp-MUSA. After setup, run `python scripts/musa/prepare_assets.py` to fetch and verify the e24 weights and motion clip. Use the guide's `--checkpoint-training` command to reproduce fine-tuning. [S4000 installation, training, and replay](docs/MUSA.md) · [Weight and motion release](https://github.com/NJU-R-L-Group-Embodied-Lab/SuperMimic-Repro-Sim2Real/releases/tag/v1.1)
+Full training and the commands below use one MTT S4000 (48 GiB). The tested image has Ubuntu 22.04 x86_64, Python 3.10.12, Moore Threads driver `5.2.0-server`, MUSA Toolkit 5.2.0, PyTorch `2.11.0.post1`, and `torch_musa` `2.11.0.post1+b431668`. On AutoDL, select an S4000 development image with the MUSA compiler and PyTorch MUSA. On your own machine, install the matching driver and development tools first. The commands use Bash, Git, curl, a C/C++ compiler, and Python's `virtualenv`. [Vendor SDK](https://developer.mthreads.com/resources/musa-sdk) · [PyTorch MUSA installation](https://github.com/MooreThreads/torch_musa#installation)
+
+```bash
+git clone https://github.com/JiashengLiu/SuperMimic-MUSA.git
+cd SuperMimic-MUSA
+mthreads-gmi
+python -c 'import torch, torch_musa; print(torch.musa.get_device_name(0), torch.ones(3, device="musa:0").sum().item())'
+python -m virtualenv --system-site-packages .venv-warp-musa
+source .venv-warp-musa/bin/activate
+export PATH="/usr/local/musa/bin:$PATH" PYTHONPATH="$PWD/src" OMP_NUM_THREADS=1
+bash scripts/musa/install_warp.sh "$PWD/build/warp-s4000"
+python -m pip install pytest
+python scripts/musa/prepare_assets.py
+python -m pytest -q -rs tests/test_warp_musa_physics.py
+```
+
+The device check should print S4000 and `3.0`. The installer builds Warp-MUSA 1.12.0 and MuJoCo Warp MUSA 3.6.0 for the S4000 architecture (`mp_22`) with MuJoCo 3.5.0. Once the physics test reports `1 passed`, use the guide’s `--checkpoint-training` command to reproduce the 96 updates. [Training, independent replay, and full installation guide](docs/MUSA.md)
 
 ## Sources and license
 
